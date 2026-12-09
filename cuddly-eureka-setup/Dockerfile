@@ -1,9 +1,5 @@
 FROM debian:trixie-slim
 
-LABEL org.opencontainers.image.source=https://github.com/nurturenature/cuddly-eureka
-LABEL org.opencontainers.image.description="cuddly-eureka Docker image"
-LABEL org.opencontainers.image.licenses=Apache-2.0
-
 ENV container=docker
 STOPSIGNAL SIGRTMIN+3
 
