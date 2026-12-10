@@ -7,7 +7,7 @@ env:
   GH_TOKEN: ${{ github.token }}
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
-  CUDDLY_EUREKA_VERSION: 0.3.16
+  CUDDLY_EUREKA_VERSION: foo
 
 jobs:
   publish-cuddly-eureka-images:
@@ -38,19 +38,19 @@ jobs:
 
       - name: Tag Images
         run: |
-          docker tag cuddly-eureka-setup ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/cuddly-eureka-setup:${{ env.CUDDLY_EUREKA_VERSION }}
+          docker tag cuddly-eureka-setup ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/jepsen-setup:${{ env.CUDDLY_EUREKA_VERSION }}
           echo Tagged docker images:
           docker images
 
       - name: Push cuddly-eureka-setup Image
         if: ${{ always() }}
         run: |
-          docker push -q ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/cuddly-eureka-setup:${{ env.CUDDLY_EUREKA_VERSION }}
+          docker push -q ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/jepsen-setup:${{ env.CUDDLY_EUREKA_VERSION }}
 
       - name: Delete Untagged cuddly-eureka-setup Images
         if: ${{ always() }}
         uses: actions/delete-package-versions@v5
         with:
-          package-name: "jepsen-docker/cuddly-eureka-setup"
+          package-name: "cuddly-eureka/jepsen-setup"
           package-type: "container"
           delete-only-untagged-versions: "true"
