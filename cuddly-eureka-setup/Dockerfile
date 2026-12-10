@@ -12,6 +12,6 @@ RUN apt-get -qy update && \
 # mark the version of cuddly-eureka installed in this image
 ARG CUDDLY_EUREKA_VERSION=0.3.16
 RUN mkdir -p /opt/cuddly-eureka
-RUN echo "${CUDDLY_EUREKA_VERSION}" > /opt/cuddly-eureka/VERSION
+RUN echo "jepsen-init-node on `date` with version: ${CUDDLY_EUREKA_VERSION}" > /opt/cuddly-eureka/VERSION
 
 CMD ["sleep", "infinity"]
