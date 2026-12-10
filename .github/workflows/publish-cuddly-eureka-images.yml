@@ -38,19 +38,19 @@ jobs:
 
       - name: Tag Images
         run: |
-          docker tag cuddly-eureka-setup ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/jepsen-setup-foo:${{ env.CUDDLY_EUREKA_VERSION }}
+          docker tag cuddly-eureka-setup ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/jepsen-init-node:${{ env.CUDDLY_EUREKA_VERSION }}
           echo Tagged docker images:
           docker images
 
       - name: Push cuddly-eureka-setup Image
         if: ${{ always() }}
         run: |
-          docker push -q ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/jepsen-setup-foo:${{ env.CUDDLY_EUREKA_VERSION }}
+          docker push -q ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/jepsen-init-node:${{ env.CUDDLY_EUREKA_VERSION }}
 
       - name: Delete Untagged cuddly-eureka-setup Images
         if: ${{ always() }}
         uses: actions/delete-package-versions@v5
         with:
-          package-name: "cuddly-eureka/jepsen-setup-foo"
+          package-name: "cuddly-eureka/jepsen-init-node"
           package-type: "container"
           delete-only-untagged-versions: "true"
